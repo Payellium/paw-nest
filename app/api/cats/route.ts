@@ -13,7 +13,7 @@ export async function POST(request: Request) {
           success: false,
           message: "Please log in to submit a cat.",
         },
-        { status: 401 }
+        { status: 401 },
       );
     }
 
@@ -25,19 +25,12 @@ export async function POST(request: Request) {
           success: false,
           message: "Invalid cat information.",
         },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
-    const {
-      name,
-      breed,
-      ageInMonths,
-      gender,
-      location,
-      image,
-      personality,
-    } = body;
+    const { name, breed, ageInMonths, gender, location, image, personality } =
+      body;
 
     if (
       typeof name !== "string" ||
@@ -53,16 +46,14 @@ export async function POST(request: Request) {
       typeof image !== "string" ||
       !image.trim() ||
       !Array.isArray(personality) ||
-      !personality.every(
-        (item: unknown) => typeof item === "string"
-      )
+      !personality.every((item: unknown) => typeof item === "string")
     ) {
       return Response.json(
         {
           success: false,
           message: "Please provide valid cat information.",
         },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -77,21 +68,11 @@ export async function POST(request: Request) {
       image: image.trim(),
       personality,
       description:
-        typeof body.description === "string"
-          ? body.description.trim()
-          : "",
-      vaccinated:
-        typeof body.vaccinated === "boolean"
-          ? body.vaccinated
-          : true,
-      neutered:
-        typeof body.neutered === "boolean"
-          ? body.neutered
-          : true,
+        typeof body.description === "string" ? body.description.trim() : "",
+      vaccinated: typeof body.vaccinated === "boolean" ? body.vaccinated : true,
+      neutered: typeof body.neutered === "boolean" ? body.neutered : true,
       specialNeeds:
-        typeof body.specialNeeds === "boolean"
-          ? body.specialNeeds
-          : false,
+        typeof body.specialNeeds === "boolean" ? body.specialNeeds : false,
 
       // Always set these values on the server.
       ownerId: session.user.id,
@@ -107,7 +88,7 @@ export async function POST(request: Request) {
         message: "Your cat listing has been submitted for review.",
         cat,
       },
-      { status: 201 }
+      { status: 201 },
     );
   } catch (error) {
     console.error("Error creating cat listing:", error);
@@ -117,30 +98,51 @@ export async function POST(request: Request) {
         success: false,
         message: "Failed to submit cat listing.",
       },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }
 
-export async function GET() {
+
+export async function GET(request: Request) {
   try {
     await connectDB();
 
-    const cats = await Cat.find({
-      $or: [
-        // Admin-created records, including older records
-        // where listingType hasn't been set.
-        { listingType: "Admin" },
-        { listingType: { $exists: false } },
-        { listingType: null },
+    const { searchParams } = new URL(request.url);
+    const featuredOnly = searchParams.get("featured") === "true";
 
-        // Only approved user-submitted listings.
-        {
-          listingType: "User",
-          reviewStatus: "Approved",
+    const pipeline = [
+      {
+        $match: {
+          $or: [
+            { listingType: "Admin" },
+            { listingType: { $exists: false } },
+            { listingType: null },
+            {
+              listingType: "User",
+              reviewStatus: "Approved",
+            },
+          ],
         },
-      ],
-    }).sort({ createdAt: -1 });
+      },
+
+      ...(featuredOnly
+        ? [
+            {
+              $match: {
+                featured: true,
+                adoptionStatus: "Available",
+              },
+            },
+          ]
+        : []),
+
+      {
+        $sort: { createdAt: -1 as const },
+      },
+    ];
+
+    const cats = await Cat.aggregate(pipeline);
 
     return Response.json({
       success: true,
@@ -154,7 +156,8 @@ export async function GET() {
         success: false,
         message: "Failed to fetch cats.",
       },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }
+

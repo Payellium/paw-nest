@@ -2,6 +2,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useSession, signOut } from "next-auth/react";
 import {
@@ -20,6 +21,7 @@ import CartDrawer from "./CartDrawer";
 import { IoMdSettings } from "react-icons/io";
 
 const Navbar = () => {
+  const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
   const [profileImage, setProfileImage] = useState("");
@@ -224,44 +226,110 @@ const Navbar = () => {
         <div className="hidden items-center gap-6 xl:gap-12 lg:flex">
           <Link
             href="/"
-            className="text-[16px] xl:text-[20px] font-semibold text-[#50607A] transition hover:text-[#7C3AED]"
+            className={`group relative inline-flex items-center gap-2 py-3 text-[16px] xl:text-[19px] font-bold transition-all duration-300 ${pathname === "/"
+              ? "text-[#7C3AED]"
+              : "text-[#50607A] hover:text-[#7C3AED]"
+              }`}
           >
+            {pathname === "/" && (
+              <FaPaw className="text-sm text-[#8B5CF6]" />
+            )}
+
             Home
+
+            {pathname === "/" && (
+              <span className="absolute -bottom-0.5 left-0 h-[3px] w-full rounded-full bg-linear-to-r from-[#8B5CF6] to-[#12A9F4]" />
+            )}
           </Link>
 
           <Link
             href="/about"
-            className="text-[16px] xl:text-[20px] font-semibold text-[#50607A] transition hover:text-[#7C3AED]"
+            className={`group relative inline-flex items-center gap-2 py-3 text-[16px] xl:text-[19px] font-bold transition-all duration-300 ${pathname === "/about"
+              ? "text-[#7C3AED]"
+              : "text-[#50607A] hover:text-[#7C3AED]"
+              }`}
           >
+            {pathname === "/about" && (
+              <FaPaw className="text-sm text-[#8B5CF6]" />
+            )}
+
             About
+
+            {pathname === "/about" && (
+              <span className="absolute -bottom-0.5 left-0 h-[3px] w-full rounded-full bg-gradient-to-r from-[#8B5CF6] to-[#12A9F4]" />
+            )}
           </Link>
 
           <Link
             href="/adopt"
-            className="text-[16px] xl:text-[20px] font-semibold text-[#50607A] transition hover:text-[#7C3AED]"
+            className={`group relative inline-flex items-center gap-2 py-3 text-[16px] xl:text-[19px] font-bold transition-all duration-300 ${pathname === "/adopt"
+              ? "text-[#7C3AED]"
+              : "text-[#50607A] hover:text-[#7C3AED]"
+              }`}
           >
+            {pathname === "/adopt" && (
+              <FaPaw className="text-sm text-[#8B5CF6]" />
+            )}
+
             Adopt
+
+            {pathname === "/adopt" && (
+              <span className="absolute -bottom-0.5 left-0 h-[3px] w-full rounded-full bg-gradient-to-r from-[#8B5CF6] to-[#12A9F4]" />
+            )}
           </Link>
 
           <Link
             href="/vaccination"
-            className="text-[16px] xl:text-[20px] font-semibold text-[#50607A] transition hover:text-[#7C3AED]"
+            className={`group relative inline-flex items-center gap-2 py-3 text-[16px] xl:text-[19px] font-bold transition-all duration-300 ${pathname === "/vaccination"
+              ? "text-[#7C3AED]"
+              : "text-[#50607A] hover:text-[#7C3AED]"
+              }`}
           >
+            {pathname === "/vaccination" && (
+              <FaPaw className="text-sm text-[#8B5CF6]" />
+            )}
+
             Vaccination
+
+            {pathname === "/vaccination" && (
+              <span className="absolute -bottom-0.5 left-0 h-[3px] w-full rounded-full bg-gradient-to-r from-[#8B5CF6] to-[#12A9F4]" />
+            )}
           </Link>
 
           <Link
             href="/pawnest-ai"
-            className="text-[16px] xl:text-[20px] font-semibold text-[#50607A] transition hover:text-[#7C3AED]"
+            className={`group relative inline-flex items-center gap-2 py-3 text-[16px] xl:text-[19px] font-bold transition-all duration-300 ${pathname === "/pawnest-ai"
+              ? "text-[#7C3AED]"
+              : "text-[#50607A] hover:text-[#7C3AED]"
+              }`}
           >
+            {pathname === "/pawnest-ai" && (
+              <FaPaw className="text-sm text-[#8B5CF6]" />
+            )}
+
             PawNest AI
+
+            {pathname === "/pawnest-ai" && (
+              <span className="absolute -bottom-0.5 left-0 h-[3px] w-full rounded-full bg-linear-to-r from-[#8B5CF6] to-[#12A9F4]" />
+            )}
           </Link>
 
           <Link
             href="/shop"
-            className="text-[16px] xl:text-[20px] font-semibold text-[#50607A] transition hover:text-[#7C3AED]"
+            className={`group relative inline-flex items-center gap-2 py-3 text-[16px] xl:text-[19px] font-bold transition-all duration-300 ${pathname === "/shop"
+              ? "text-[#7C3AED]"
+              : "text-[#50607A] hover:text-[#7C3AED]"
+              }`}
           >
+            {pathname === "/shop" && (
+              <FaPaw className="text-sm text-[#8B5CF6]" />
+            )}
+
             Shop
+
+            {pathname === "/shop" && (
+              <span className="absolute -bottom-0.5 left-0 h-[3px] w-full rounded-full bg-gradient-to-r from-[#8B5CF6] to-[#12A9F4]" />
+            )}
           </Link>
         </div>
 
@@ -320,49 +388,115 @@ const Navbar = () => {
             <Link
               href="/"
               onClick={closeMenu}
-              className="text-lg font-semibold text-[#50607A]"
+              className={`group relative flex w-fit items-center gap-2 pb-2 text-lg font-bold transition-all duration-300 ${pathname === "/"
+                ? "text-[#7C3AED]"
+                : "text-[#50607A] hover:text-[#7C3AED]"
+                }`}
             >
+              {pathname === "/" && (
+                <FaPaw className="text-sm text-[#8B5CF6]" />
+              )}
+
               Home
+
+              {pathname === "/" && (
+                <span className="absolute bottom-0 left-0 h-[3px] w-full rounded-full bg-gradient-to-r from-[#8B5CF6] to-[#12A9F4]" />
+              )}
             </Link>
 
             <Link
               href="/about"
               onClick={closeMenu}
-              className="text-lg font-semibold text-[#50607A]"
+              className={`group relative flex w-fit items-center gap-2 pb-2 text-lg font-bold transition-all duration-300 ${pathname === "/about"
+                ? "text-[#7C3AED]"
+                : "text-[#50607A] hover:text-[#7C3AED]"
+                }`}
             >
+              {pathname === "/about" && (
+                <FaPaw className="text-sm text-[#8B5CF6]" />
+              )}
+
               About
+
+              {pathname === "/about" && (
+                <span className="absolute bottom-0 left-0 h-[3px] w-full rounded-full bg-gradient-to-r from-[#8B5CF6] to-[#12A9F4]" />
+              )}
             </Link>
 
             <Link
               href="/adopt"
               onClick={closeMenu}
-              className="text-lg font-semibold text-[#50607A]"
+              className={`group relative flex w-fit items-center gap-2 pb-2 text-lg font-bold transition-all duration-300 ${pathname === "/adopt"
+                ? "text-[#7C3AED]"
+                : "text-[#50607A] hover:text-[#7C3AED]"
+                }`}
             >
+              {pathname === "/adopt" && (
+                <FaPaw className="text-sm text-[#8B5CF6]" />
+              )}
+
               Adopt
+
+              {pathname === "/adopt" && (
+                <span className="absolute bottom-0 left-0 h-[3px] w-full rounded-full bg-linear-to-r from-[#8B5CF6] to-[#12A9F4]" />
+              )}
             </Link>
 
             <Link
               href="/vaccination"
               onClick={closeMenu}
-              className="text-lg font-semibold text-[#50607A]"
+              className={`group relative flex w-fit items-center gap-2 pb-2 text-lg font-bold transition-all duration-300 ${pathname === "/vaccination"
+                ? "text-[#7C3AED]"
+                : "text-[#50607A] hover:text-[#7C3AED]"
+                }`}
             >
+              {pathname === "/vaccination" && (
+                <FaPaw className="text-sm text-[#8B5CF6]" />
+              )}
+
               Vaccination
+
+              {pathname === "/vaccination" && (
+                <span className="absolute bottom-0 left-0 h-[3px] w-full rounded-full bg-gradient-to-r from-[#8B5CF6] to-[#12A9F4]" />
+              )}
             </Link>
 
             <Link
               href="/pawnest-ai"
               onClick={closeMenu}
-              className="text-lg font-semibold text-[#50607A]"
+              className={`group relative flex w-fit items-center gap-2 pb-2 text-lg font-bold transition-all duration-300 ${pathname === "/pawnest-ai"
+                ? "text-[#7C3AED]"
+                : "text-[#50607A] hover:text-[#7C3AED]"
+                }`}
             >
+              {pathname === "/pawnest-ai" && (
+                <FaPaw className="text-sm text-[#8B5CF6]" />
+              )}
+
               PawNest AI
+
+              {pathname === "/pawnest-ai" && (
+                <span className="absolute bottom-0 left-0 h-[3px] w-full rounded-full bg-gradient-to-r from-[#8B5CF6] to-[#12A9F4]" />
+              )}
             </Link>
 
             <Link
               href="/shop"
               onClick={closeMenu}
-              className="text-lg font-semibold text-[#50607A]"
+              className={`group relative flex w-fit items-center gap-2 pb-2 text-lg font-bold transition-all duration-300 ${pathname === "/shop"
+                  ? "text-[#7C3AED]"
+                  : "text-[#50607A] hover:text-[#7C3AED]"
+                }`}
             >
+              {pathname === "/shop" && (
+                <FaPaw className="text-sm text-[#8B5CF6]" />
+              )}
+
               Shop
+
+              {pathname === "/shop" && (
+                <span className="absolute bottom-0 left-0 h-[3px] w-full rounded-full bg-gradient-to-r from-[#8B5CF6] to-[#12A9F4]" />
+              )}
             </Link>
 
 

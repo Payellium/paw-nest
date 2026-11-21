@@ -80,6 +80,14 @@ const ShopPreview = () => {
     setShowCartMessage(true);
   };
 
+  console.log(
+  "Homepage product images:",
+  filteredProducts.map((product) => ({
+    name: product.name,
+    image: product.image,
+  }))
+);
+
   return (
     <section
       id="shop"
