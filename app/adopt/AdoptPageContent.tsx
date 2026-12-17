@@ -5,6 +5,7 @@ import { useSearchParams, useRouter } from "next/navigation";
 import React, { useEffect, useState } from "react";
 import CatCard from "@/components/CatCard";
 import GlobalPawBackground from "@/components/GlobalPawBackground";
+import { FaCat } from "react-icons/fa";
 
 type Cat = {
   _id: string;
@@ -111,7 +112,9 @@ const AdoptPage = () => {
 
     const matchesGender = gender === "" || cat.gender === gender;
 
-    const matchesLocation = location === "" || cat.location === location;
+    const matchesLocation =
+      location === "" ||
+      cat.location?.toLowerCase().includes(location.toLowerCase());
 
     const matchesCategory =
       category === "" ||
@@ -140,7 +143,7 @@ const AdoptPage = () => {
   });
 
   return (
-    <main className="min-h-screen px-6 py-20">
+    <main className="min-h-screen px-6 py-15">
       <GlobalPawBackground />
 
       {/* Hero */}
@@ -162,9 +165,42 @@ const AdoptPage = () => {
           for you.
         </p>
       </section>
+      {/* Rehoming Banner */}
+      <section className="mx-auto mt-12 max-w-7xl">
+        <div className="flex flex-col items-center justify-between gap-6 rounded-3xl bg-gradient-to-r from-[#F3E8FF] via-[#E9D8FD] to-[#DFF4FF] p-8 shadow-sm md:flex-row md:p-10">
+          <div className="flex flex-col items-center gap-4 text-center sm:flex-row sm:text-left">
+            <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl bg-white text-4xl shadow-sm">
+              🐱
+            </div>
+
+            <div>
+              <h2 className="text-2xl font-extrabold text-[#292044] sm:text-3xl">
+                Looking for a New Home for Your Cat?
+              </h2>
+
+              <p className="mt-2 max-w-xl text-base leading-7 text-[#51436B]">
+                Help your furry friend find a loving family.
+                Share your cat&apos;s details with our community through PawNest.
+              </p>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => router.push("/put-for-adoption")}
+            className="shrink-0 rounded-2xl bg-[#7C3AED] px-7 py-4 font-bold text-white shadow-md transition-all duration-300 hover:-translate-y-1 hover:bg-[#6D28D9]"
+          >
+            Put Your Cat for Adoption
+            <span className="ml-2">→</span>
+          </button>
+        </div>
+      </section>
 
       {/* Search & Filters */}
       <section className="mx-auto mt-14 max-w-7xl rounded-3xl bg-white p-6 shadow-[0_8px_30px_rgba(15,23,42,0.06)]">
+        <h3 className="text-xl font-bold text-[#292044] text-center mb-10 flex items-center justify-center gap-2">
+          Search for Cats <FaCat size={24} />
+        </h3>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-5">
           <input
             type="text"
@@ -211,13 +247,19 @@ const AdoptPage = () => {
           <select
             value={location}
             onChange={(e) => setLocation(e.target.value)}
-            className="h-14 w-full rounded-2xl border border-gray-200 px-5 outline-none md:flex-1"
+            className="h-14 w-full rounded-2xl border border-gray-200 px-5 outline-none"
           >
             <option value="">All Locations</option>
-            <option value="Dhaka">Dhaka</option>
-            <option value="Chattogram">Chattogram</option>
-            <option value="Sylhet">Sylhet</option>
-            <option value="Mymensingh">Mymensingh</option>
+            <option value="Uttara">Uttara</option>
+            <option value="Mirpur">Mirpur</option>
+            <option value="Dhanmondi">Dhanmondi</option>
+            <option value="Mohammadpur">Mohammadpur</option>
+            <option value="Bashundhara">Bashundhara</option>
+            <option value="Gulshan">Gulshan</option>
+            <option value="Banani">Banani</option>
+            <option value="Badda">Badda</option>
+            <option value="Gazipur">Gazipur</option>
+            <option value="Savar">Savar</option>
           </select>
         </div>
       </section>

@@ -47,7 +47,22 @@ export default function CatReviewActions({
                 },
             );
 
-            const result = await response.json();
+            const responseText = await response.text();
+
+            let result;
+
+            try {
+                result = JSON.parse(responseText);
+            } catch {
+                console.error("Unexpected server response:", {
+                    status: response.status,
+                    url: response.url,
+                    redirected: response.redirected,
+                    response: responseText,
+                });
+
+                throw new Error("The server returned an unexpected response.");
+            }
 
             if (!response.ok || !result.success) {
                 throw new Error(
@@ -57,12 +72,11 @@ export default function CatReviewActions({
 
             setMessage(result.message || "Review status updated.");
             router.refresh();
-        } catch (err) {
-            setError(true);
+        } catch (error) {
+            console.error("Cat review error:", error);
+
             setMessage(
-                err instanceof Error
-                    ? err.message
-                    : "Something went wrong. Please try again.",
+                "We couldn't update this cat's review status. Please try again."
             );
         } finally {
             setLoading(null);
@@ -95,9 +109,8 @@ export default function CatReviewActions({
                 <p
                     role="status"
                     aria-live="polite"
-                    className={`text-sm font-semibold leading-6 ${
-                        error ? "text-red-700" : "text-emerald-700"
-                    }`}
+                    className={`text-sm font-semibold leading-6 ${error ? "text-red-700" : "text-emerald-700"
+                        }`}
                 >
                     {message}
                 </p>

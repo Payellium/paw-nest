@@ -180,8 +180,8 @@ export default function VaccinationPage() {
 
                             <div className="relative -mt-10 aspect-[4/5] overflow-hidden rounded-[36px] border-4 border-white shadow-xl">
                                 <Image
-                                    src="/images/cats/max.jpg"
-                                    alt="Max the cat"
+                                    src="/images/cats/mia-ragdoll.jpg"
+                                    alt="Mia the cat"
                                     fill
                                     sizes="(max-width: 768px) 45vw, 260px"
                                     className="object-cover"
@@ -266,7 +266,7 @@ export default function VaccinationPage() {
                         {vaccines.map((vaccine) => (
                             <article
                                 key={vaccine.name}
-                                className={`group relative flex min-h-[300px] flex-col overflow-hidden rounded-3xl border bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-2 hover:shadow-xl ${vaccine.featured
+                                className={`group relative flex min-h-[300px] flex-col overflow-hidden rounded-3xl border bg-pink-50 p-6 shadow-sm transition-all duration-300 hover:-translate-y-2 hover:shadow-xl ${vaccine.featured
                                         ? "border-pink-200 shadow-pink-100/60"
                                         : "border-[#EAE5F3] hover:border-purple-200"
                                     }`}

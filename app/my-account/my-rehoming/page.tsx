@@ -3,6 +3,7 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 
 interface CatListing {
   _id: string;
@@ -76,7 +77,8 @@ export default function MyRehomingPage() {
   return (
     <div className="space-y-8">
       {/* Page heading */}
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+
+      <div className="flex flex-col gap-6 rounded-2xl border border-purple-100 bg-white p-6 shadow-sm sm:p-8 lg:flex-row lg:items-center lg:justify-between">
         <div>
           <p className="text-base font-bold uppercase tracking-wider text-[#7C3AED]">
             Your Listings
@@ -90,6 +92,14 @@ export default function MyRehomingPage() {
             Manage your cat listings and keep track of their review status.
           </p>
         </div>
+
+        <Link
+          href="/put-for-adoption"
+          className="btn min-h-14 w-full shrink-0 rounded-xl border-0 bg-[#7C3AED] px-5 py-3 text-lg font-bold text-white shadow-md transition-all duration-300 hover:-translate-y-1 hover:bg-[#6929D4] hover:shadow-lg sm:w-fit"
+        >
+          <span className="text-2xl mr-1">+</span>
+          Put for Adoption
+        </Link>
       </div>
 
       {/* Loading state */}

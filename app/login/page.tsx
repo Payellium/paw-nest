@@ -16,7 +16,7 @@ function LoginForm() {
   const redirectTo =
     callbackUrl && callbackUrl.startsWith("/") && !callbackUrl.startsWith("//")
       ? callbackUrl
-      : "/adopt";
+      : "/";
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");

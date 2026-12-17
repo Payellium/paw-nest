@@ -117,21 +117,21 @@ export default function MyAdoptionRequestsPage() {
 
         {/* Empty state */}
         {!error && requests.length === 0 && (
-          <div className="rounded-2xl border border-purple-100 bg-white px-6 py-16 text-center shadow-sm">
+          <div className="rounded-2xl border border-purple-100 bg-white px-6 py-10 text-center shadow-sm">
             <div className="mb-5 text-5xl">🐱</div>
 
             <h2 className="text-2xl font-bold text-[#292044]">
               No adoption requests yet
             </h2>
 
-            <p className="mx-auto mt-3 max-w-md text-gray-500">
+            <p className="mx-auto mt-1 max-w-md text-gray-500">
               You haven&apost applied to adopt a cat yet. Explore our available
               cats and find your new companion!
             </p>
 
             <Link
               href="/adopt"
-              className="btn mt-7 rounded-full border-0 bg-[#7C3AED] px-7 text-white hover:bg-[#6929D4]"
+              className="btn mt-7 rounded-full border-0 bg-[#7C3AED] px-7 text-white py-1 hover:bg-[#6929D4]"
             >
               Explore Cats
             </Link>
