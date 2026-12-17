@@ -8,10 +8,10 @@ const stories = [
             "/images/cats/max.webp",
         story:
             "Max completely transformed our home. He brought so much joy into our lives. The adoption process was smooth and wonderful.",
-        ownerName: "Sarah Johnson",
+        ownerName: "Sara Islam",
         ownerImage:
             "/images/users/user1.jpg",
-        address: "Austin, TX",
+        address: "Mirpur, Dhaka",
     },
     {
         petName: "Luna",
@@ -19,10 +19,10 @@ const stories = [
             "/images/cats/luna.jpg",
         story:
             "We adopted Luna for our daughter's birthday. She's gentle, loving, and absolutely adores cuddles.",
-        ownerName: "Emily Carter",
+        ownerName: "Riya Chowdhury",
         ownerImage:
             "/images/users/user2.jpg",
-        address: "Portland, OR",
+        address: "Uttara, Dhaka",
     },
     {
         petName: "Charlie",
@@ -30,10 +30,10 @@ const stories = [
             "/images/cats/charlie.jpg",
         story:
             "Charlie is my perfect morning-run partner. PawNest made everything transparent and stress-free.",
-        ownerName: "Michael Brown",
+        ownerName: "Ashraf Hossain",
         ownerImage:
             "/images/users/user3.webp",
-        address: "Denver, CO",
+        address: "Banani, Dhaka",
     },
 ];
 
