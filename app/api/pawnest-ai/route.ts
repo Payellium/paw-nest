@@ -1,3 +1,4 @@
+
 import { GoogleGenAI } from "@google/genai";
 import { NextResponse } from "next/server";
 import mongoose from "mongoose";
@@ -39,7 +40,7 @@ export async function POST(request: Request) {
     if (!session?.user?.id) {
       return NextResponse.json(
         { error: "Please log in to use PawNest AI." },
-        { status: 401 },
+        { status: 401 }
       );
     }
 
@@ -52,21 +53,22 @@ export async function POST(request: Request) {
           error:
             "PawNest AI is temporarily unavailable. Please try again later.",
         },
-        { status: 503 },
+        { status: 503 }
       );
     }
 
     // 3. Validate the incoming message.
     const body = await request.json();
 
-    const message = typeof body.message === "string" ? body.message.trim() : "";
+    const message =
+      typeof body.message === "string" ? body.message.trim() : "";
 
     const conversationId = body.conversationId;
 
     if (!message || message.length > 4000) {
       return NextResponse.json(
         { error: "Please provide a valid message." },
-        { status: 400 },
+        { status: 400 }
       );
     }
 
@@ -82,7 +84,7 @@ export async function POST(request: Request) {
       ) {
         return NextResponse.json(
           { error: "Invalid conversation ID." },
-          { status: 400 },
+          { status: 400 }
         );
       }
 
@@ -94,7 +96,7 @@ export async function POST(request: Request) {
       if (!existingConversation) {
         return NextResponse.json(
           { error: "Conversation not found." },
-          { status: 404 },
+          { status: 404 }
         );
       }
     }
@@ -139,25 +141,44 @@ export async function POST(request: Request) {
       const errorMessage =
         error instanceof Error ? error.message : String(error);
 
+      let errorDetails = "";
+
+      if (typeof error === "object" && error !== null) {
+        try {
+          errorDetails = JSON.stringify(
+            error,
+            Object.getOwnPropertyNames(error)
+          );
+        } catch {
+          errorDetails = errorMessage;
+        }
+      }
+
+      const completeError = `${errorMessage} ${errorDetails}`;
+
       const errorStatus =
-        typeof error === "object" && error !== null && "status" in error
+        typeof error === "object" &&
+        error !== null &&
+        "status" in error
           ? error.status
           : undefined;
 
       const isTemporaryError =
         errorStatus === 503 ||
-        errorMessage.includes("503") ||
-        errorMessage.includes("UNAVAILABLE");
+        /\b503\b/.test(completeError) ||
+        completeError.includes("UNAVAILABLE");
 
       if (!isTemporaryError) {
         throw error;
       }
 
-      console.warn("Gemini is temporarily unavailable. Retrying once...");
+      console.warn(
+        "Gemini returned a temporary 503 error. Retrying once..."
+      );
 
-      await new Promise((resolve) => setTimeout(resolve, 1200));
+      await new Promise((resolve) => setTimeout(resolve, 1500));
 
-      // One automatic retry
+      // Retry once.
       response = await generateResponse();
     }
 
@@ -171,7 +192,7 @@ export async function POST(request: Request) {
     if (existingConversation) {
       existingConversation.messages.push(
         { role: "user", content: message },
-        { role: "assistant", content: reply },
+        { role: "assistant", content: reply }
       );
 
       savedConversation = await existingConversation.save();
@@ -186,13 +207,13 @@ export async function POST(request: Request) {
       });
     }
 
-    // 8. Return the reply and conversation ID.
-    return NextResponse.json(
-    {
-        error: "PawNest AI is temporarily busy. Please try again in a moment.",
-    },
-    { status: 503 }
-);
+    // 8. Return the successful AI response.
+    return NextResponse.json({
+      success: true,
+      reply,
+      conversationId: savedConversation._id.toString(),
+    });
+
   } catch (error) {
     console.error("PawNest AI API error details:", {
       name: error instanceof Error ? error.name : "Unknown",
@@ -200,16 +221,19 @@ export async function POST(request: Request) {
       stack: error instanceof Error ? error.stack : undefined,
       details:
         typeof error === "object" && error !== null
-          ? JSON.stringify(error, Object.getOwnPropertyNames(error))
+          ? JSON.stringify(
+              error,
+              Object.getOwnPropertyNames(error)
+            )
           : undefined,
     });
 
     return NextResponse.json(
       {
         error:
-          "Sorry, PawNest AI could not respond right now. Please try again.",
+          "PawNest AI is temporarily busy. Please try again in a moment.",
       },
-      { status: 500 },
+      { status: 503 }
     );
   }
 }
