@@ -235,14 +235,19 @@ export default function PawNestAIPage() {
             // Remember the conversation created or returned by the API.
             setCurrentConversationId(data.conversationId);
 
-            // Refresh the sidebar history.
-            const historyResponse = await fetch(
-                "/api/pawnest-ai/conversations"
-            );
+            // Refresh the sidebar history separately.
+            // A history error should not mark a successful AI response as failed.
+            try {
+                const historyResponse = await fetch(
+                    "/api/pawnest-ai/conversations"
+                );
 
-            if (historyResponse.ok) {
-                const historyData = await historyResponse.json();
-                setConversations(historyData.conversations || []);
+                if (historyResponse.ok) {
+                    const historyData = await historyResponse.json();
+                    setConversations(historyData.conversations || []);
+                }
+            } catch (historyError) {
+                console.error("Conversation history refresh failed:", historyError);
             }
         } catch (error) {
             console.error("PawNest AI request failed:", error);
