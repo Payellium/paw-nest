@@ -121,14 +121,45 @@ export async function POST(request: Request) {
     // 6. Generate the AI response.
     const ai = new GoogleGenAI({ apiKey });
 
-    const response = await ai.models.generateContent({
-      model: "gemini-3.5-flash-lite",
-      contents: conversation,
-      config: {
-        systemInstruction: PAWNEST_AI_INSTRUCTIONS,
-        maxOutputTokens: 700,
-      },
-    });
+    const generateResponse = () =>
+      ai.models.generateContent({
+        model: "gemini-3.5-flash-lite",
+        contents: conversation,
+        config: {
+          systemInstruction: PAWNEST_AI_INSTRUCTIONS,
+          maxOutputTokens: 700,
+        },
+      });
+
+    let response;
+
+    try {
+      response = await generateResponse();
+    } catch (error) {
+      const errorMessage =
+        error instanceof Error ? error.message : String(error);
+
+      const errorStatus =
+        typeof error === "object" && error !== null && "status" in error
+          ? error.status
+          : undefined;
+
+      const isTemporaryError =
+        errorStatus === 503 ||
+        errorMessage.includes("503") ||
+        errorMessage.includes("UNAVAILABLE");
+
+      if (!isTemporaryError) {
+        throw error;
+      }
+
+      console.warn("Gemini is temporarily unavailable. Retrying once...");
+
+      await new Promise((resolve) => setTimeout(resolve, 1200));
+
+      // One automatic retry
+      response = await generateResponse();
+    }
 
     const reply =
       response.text ||
@@ -156,11 +187,12 @@ export async function POST(request: Request) {
     }
 
     // 8. Return the reply and conversation ID.
-    return NextResponse.json({
-      success: true,
-      reply,
-      conversationId: savedConversation._id.toString(),
-    });
+    return NextResponse.json(
+    {
+        error: "PawNest AI is temporarily busy. Please try again in a moment.",
+    },
+    { status: 503 }
+);
   } catch (error) {
     console.error("PawNest AI API error details:", {
       name: error instanceof Error ? error.name : "Unknown",
