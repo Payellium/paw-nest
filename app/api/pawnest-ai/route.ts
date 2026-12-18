@@ -162,7 +162,15 @@ export async function POST(request: Request) {
       conversationId: savedConversation._id.toString(),
     });
   } catch (error) {
-    console.error("PawNest AI API error:", error);
+    console.error("PawNest AI API error details:", {
+      name: error instanceof Error ? error.name : "Unknown",
+      message: error instanceof Error ? error.message : String(error),
+      stack: error instanceof Error ? error.stack : undefined,
+      details:
+        typeof error === "object" && error !== null
+          ? JSON.stringify(error, Object.getOwnPropertyNames(error))
+          : undefined,
+    });
 
     return NextResponse.json(
       {
